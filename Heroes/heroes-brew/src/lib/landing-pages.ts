@@ -149,10 +149,10 @@ export const LANDING_PAGES: Record<string, LandingPageContent> = {
         ],
       },
       {
-        heading: 'NFL Week 12 watch parties',
+        heading: 'NFL Week 13 watch parties',
         body: [
-          'NFL Week 12 (Thanksgiving week, Wed Nov 25–Mon Nov 30, 2026) is on the TVs at American Heroes & Brew — walk-ins welcome, 16 TVs, 300 Carlsbad Village Dr. Kickoffs are listed in Pacific time. Soft fan watch-party framing only; not an official NFL or team partnership.',
-          'Local priority: Patriots at Chargers, Sunday Nov 29 at 1:05 PM PT on CBS — Bolt Up. Thanksgiving week is a Watch \'Em All party from Wednesday night through Monday Night Football. Also on the slate: Packers at Rams (Wed Nov 25, 5:00 PM PT, Netflix), Bears at Lions (Thu Nov 26, 10:00 AM PT, CBS), Eagles at Cowboys (Thu Nov 26, 1:30 PM PT, FOX), Chiefs at Bills (Thu Nov 26, 5:20 PM PT, NBC), Broncos at Steelers (Fri Nov 27, 12:00 PM PT, Prime), Falcons at Vikings (Sun Nov 29, 10:00 AM PT, FOX), Seahawks at 49ers (Sun Nov 29, 1:25 PM PT, FOX), Raiders at Browns (Sun Nov 29, 5:20 PM PT, NBC), and Panthers at Buccaneers (Mon Nov 30, 5:15 PM PT, ESPN).',
+          'NFL Week 13 (Thu Dec 3–Mon Dec 7, 2026) is on the TVs at American Heroes & Brew — walk-ins welcome, 16 TVs, 300 Carlsbad Village Dr. Kickoffs are listed in Pacific time. Soft fan watch-party framing only; not an official NFL or team partnership.',
+          'Local priority: Chargers at Buccaneers, Sunday Dec 6 at 10:00 AM PT on CBS — Bolt Up. Week 13 is a Watch \'Em All party from Thursday Night Football through Monday Night Football. Also on the slate: Chiefs at Rams (Thu Dec 3, 5:15 PM PT, Prime Video), Jaguars at Bears (Sun Dec 6, 10:00 AM PT, FOX), 49ers at Giants (Sun Dec 6, 10:00 AM PT, FOX), Bills at Patriots (Sun Dec 6, 1:25 PM PT, CBS), Texans at Steelers (Sun Dec 6, 5:20 PM PT, NBC), and Cowboys at Seahawks (Mon Dec 7, 5:15 PM PT, ESPN/ABC).',
         ],
       },
       {
@@ -184,9 +184,9 @@ export const LANDING_PAGES: Record<string, LandingPageContent> = {
           'Yes — American Heroes & Brew is a genuinely family-friendly sports bar with a kids’ menu, so you can bring the whole family to watch the game.',
       },
       {
-        question: 'Where can I watch NFL Week 12 and the Chargers in Carlsbad?',
+        question: 'Where can I watch NFL Week 13 and the Chargers in Carlsbad?',
         answer:
-          'American Heroes & Brew in Carlsbad Village is showing NFL Week 12 (Thanksgiving week, Wed Nov 25–Mon Nov 30) on 16 TVs — including the local Chargers watch party (Patriots at Chargers, Sun Nov 29, 1:05 PM PT, CBS). Walk-ins welcome, no cover, at 300 Carlsbad Village Drive. Fan watch-party only — not an official NFL or team partnership.',
+          'American Heroes & Brew in Carlsbad Village is showing NFL Week 13 (Thu Dec 3–Mon Dec 7) on 16 TVs — including the local Chargers watch party (Chargers at Buccaneers, Sun Dec 6, 10:00 AM PT, CBS). Walk-ins welcome, no cover, at 300 Carlsbad Village Drive. Fan watch-party only — not an official NFL or team partnership.',
       },
     ],
     breadcrumbLabel: 'Watch the Game',

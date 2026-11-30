@@ -3,7 +3,7 @@ import { applyMenuPresentation } from '@/lib/menu-photos';
 import { FAQ } from '@/lib/faq';
 import { SITE_URL } from '@/lib/structured-data';
 import { getAllWatchParties } from '@/lib/watch-parties';
-import { WEEK12_DISCLAIMER, WEEK12_POSTERS } from '@/lib/week12-posters';
+import { WEEK13_DISCLAIMER, WEEK13_POSTERS } from '@/lib/week13-posters';
 
 const PT = 'America/Los_Angeles';
 function when(iso: string): string {
@@ -45,7 +45,7 @@ export async function GET() {
     .map((w) => `- **${w.matchup}** (${w.league}) — ${when(w.startDate)}. Live on 16 TVs, no cover. ${SITE_URL}/watch-party/${w.slug}`)
     .join('\n');
 
-  const week12 = WEEK12_POSTERS
+  const week13 = WEEK13_POSTERS
     .map((p) => `- **${p.away} at ${p.home}**${p.local ? ' (LOCAL · Chargers)' : ''} — ${p.when}. ${p.note}. Posters: ${SITE_URL}${p.feedSrc}`)
     .join('\n');
 
@@ -97,10 +97,10 @@ Full menu: ${SITE_URL}/menu
 ## Watch parties (featured events with date & time)
 ${watchParties}
 
-## NFL Week 12 watch-party posters (Thanksgiving week, Wed Nov 25–Mon Nov 30, 2026)
-Fan graphics for this week's slate — walk-ins welcome, 16 TVs, 300 Carlsbad Village Dr. Kickoffs in PT. ${WEEK12_DISCLAIMER}
-${week12}
-- Gallery: ${SITE_URL}/watch#week-12
+## NFL Week 13 watch-party posters (Thu Dec 3–Mon Dec 7, 2026)
+Fan graphics for this week's slate — walk-ins welcome, 16 TVs, 300 Carlsbad Village Dr. Kickoffs in PT. ${WEEK13_DISCLAIMER}
+${week13}
+- Gallery: ${SITE_URL}/watch#week-13
 - Watch-party hub: ${SITE_URL}/watch-party
 
 ## FAQ
@@ -114,7 +114,7 @@ ${faq}
 - Authentic Philly cheesesteak in Carlsbad: ${SITE_URL}/cheesesteak
 - Where to watch the World Cup in Carlsbad: ${SITE_URL}/world-cup
 - Where to watch the game in Carlsbad: ${SITE_URL}/watch
-- Watch parties (NFL Week 12 posters): ${SITE_URL}/watch-party
+- Watch parties (NFL Week 13 posters): ${SITE_URL}/watch-party
 - Family dining near LEGOLAND: ${SITE_URL}/near-legoland
 - Weekend breakfast in Carlsbad Village: ${SITE_URL}/breakfast
 - Happy hour & daily specials: ${SITE_URL}/happy-hour
