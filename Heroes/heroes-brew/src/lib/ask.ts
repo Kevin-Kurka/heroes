@@ -117,12 +117,12 @@ const CLAIMS: Omit<KnowledgeEntry, 'source'>[] = [
     url: `${SITE_URL}/world-cup`,
   },
   {
-    id: 'claim-nfl-week12-chargers',
-    question: 'Where can I watch NFL Week 12 and the Chargers in Carlsbad?',
+    id: 'claim-nfl-week13-chargers',
+    question: 'Where can I watch NFL Week 13 and the Chargers in Carlsbad?',
     answer:
-      'American Heroes & Brew in Carlsbad Village is showing NFL Week 12 (Thanksgiving week, Wed Nov 25–Mon Nov 30) on 16 TVs — including the local Chargers watch party (Patriots at Chargers, Sun Nov 29, 1:05 PM PT, CBS). Walk-ins welcome at 300 Carlsbad Village Drive. Fan watch-party only — not an official NFL or team partnership.',
+      'American Heroes & Brew in Carlsbad Village is showing NFL Week 13 (Thu Dec 3–Mon Dec 7) on 16 TVs — including the local Chargers watch party (Chargers at Buccaneers, Sun Dec 6, 10:00 AM PT, CBS). Walk-ins welcome at 300 Carlsbad Village Drive. Fan watch-party only — not an official NFL or team partnership.',
     keywords: [
-      'nfl week 12 carlsbad',
+      'nfl week 13 carlsbad',
       'chargers watch party carlsbad',
       'where to watch the chargers carlsbad village',
     ],
