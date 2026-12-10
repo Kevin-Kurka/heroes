@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { MapPin, Phone, UtensilsCrossed } from 'lucide-react';
 import InviteActions from '@/components/InviteActions';
 import { getRestaurantInfo } from '@/lib/menu';
-import { FAQ } from '@/lib/faq';
+import { getPublicFaq } from '@/lib/faq';
 import {
   WATCH_PARTY_SLUGS,
   getWatchParty,
@@ -78,7 +78,7 @@ export default async function WatchPartyPage({ params }: Params) {
 
   const r = getRestaurantInfo();
   const url = `${SITE_URL}/watch-party/${party.slug}`;
-  const allFaqs = [...party.faqs, ...FAQ];
+  const allFaqs = [...party.faqs, ...getPublicFaq()];
   const tel = r.phone.replace(/\D/g, '');
   const directionsUrl =
     'https://www.google.com/maps/dir//American+Heroes+%26+Brew,+300+Carlsbad+Village+Dr+STE+120,+Carlsbad,+CA+92008';

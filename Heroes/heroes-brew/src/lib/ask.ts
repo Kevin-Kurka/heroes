@@ -14,7 +14,8 @@
  * upgrade to neural embeddings later, replace `embed()` with a Voyage/OpenAI
  * call and rebuild — the corpus, search, and artifact all stay the same.
  */
-import { FAQ } from './faq';
+import { getPublicFaq } from './faq';
+import { isChristmasHoursNoticeVisible } from './special-hours';
 import { getAllWatchParties } from './watch-parties';
 import { SITE_URL } from './structured-data';
 
@@ -132,7 +133,7 @@ const CLAIMS: Omit<KnowledgeEntry, 'source'>[] = [
 
 /** The full retrieval corpus: FAQ + bold claims + dated watch parties. */
 export function getKnowledge(): KnowledgeEntry[] {
-  const faqEntries: KnowledgeEntry[] = FAQ.map((f, i) => ({
+  const faqEntries: KnowledgeEntry[] = getPublicFaq().map((f, i) => ({
     id: `faq-${i}`,
     question: f.question,
     answer: f.answer,
@@ -167,10 +168,13 @@ export function buildIndex(): IndexedEntry[] {
 }
 
 // Precompute once per server instance (cheap: ~25 entries × 768 dims).
-let INDEX: IndexedEntry[] | null = null;
+// Rebuilt when the Christmas hours notice window opens or closes so a warm
+// process does not keep answering with December 25 hours after that day.
+let INDEX: { key: string; entries: IndexedEntry[] } | null = null;
 export function getIndex(): IndexedEntry[] {
-  if (!INDEX) INDEX = buildIndex();
-  return INDEX;
+  const key = isChristmasHoursNoticeVisible() ? 'christmas-hours' : 'regular-hours';
+  if (!INDEX || INDEX.key !== key) INDEX = { key, entries: buildIndex() };
+  return INDEX.entries;
 }
 
 export interface SearchHit {

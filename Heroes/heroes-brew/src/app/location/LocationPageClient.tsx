@@ -6,6 +6,7 @@ import { Restaurant } from '@/types';
 import PageTransition from '@/components/PageTransition';
 import ReviewCTA from '@/components/ReviewCTA';
 import VisitActions from '@/components/VisitActions';
+import { ChristmasHoursNote } from '@/components/ChristmasHours';
 import { DIRECTIONS_URL, PHONE_TEL } from '@/lib/visit';
 import { trackEvent } from '@/lib/analytics';
 
@@ -14,9 +15,11 @@ interface Props {
   /** Current weekday in Carlsbad (Pacific), computed server-side in page.tsx so
    *  the highlighted hours row is correct and hydration-safe. */
   today: string;
+  /** Christmas Day 2026 note beside the weekly hours. Server-computed in Pacific time. */
+  showChristmasHours: boolean;
 }
 
-export default function LocationPageClient({ restaurant, today }: Props) {
+export default function LocationPageClient({ restaurant, today, showChristmasHours }: Props) {
   const mapsQuery = encodeURIComponent(
     `${restaurant.address1}${restaurant.address2 ? ', ' + restaurant.address2 : ''}, ${restaurant.city}, ${restaurant.stateCode} ${restaurant.zipCode}`,
   );
@@ -114,6 +117,7 @@ export default function LocationPageClient({ restaurant, today }: Props) {
                   </div>
                 ))}
               </div>
+              {showChristmasHours && <ChristmasHoursNote />}
               <p className="mt-3 text-xs leading-relaxed text-muted">
                 Kitchen may close earlier on slow nights — call ahead for last food order. Bar open during posted hours.
               </p>

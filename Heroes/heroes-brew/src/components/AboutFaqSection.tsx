@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { MessageCircleQuestion, Info } from 'lucide-react';
-import { FAQ } from '@/lib/faq';
+import { getPublicFaq } from '@/lib/faq';
 
 /**
  * Server-rendered About + FAQ block for the homepage. Plain HTML (native
@@ -10,6 +10,7 @@ import { FAQ } from '@/lib/faq';
  * requirement for FAQ rich results.
  */
 export default function AboutFaqSection() {
+  const faq = getPublicFaq();
   return (
     <>
       {/* About / why-us — entity clarity + local landmarks for "near me" search */}
@@ -54,7 +55,7 @@ export default function AboutFaqSection() {
           <h2 className="text-2xl font-bold text-foreground">Frequently Asked Questions</h2>
         </div>
         <div className="space-y-3">
-          {FAQ.map((item) => (
+          {faq.map((item) => (
             <details
               key={item.question}
               className="group bg-card border border-border rounded-lg px-5 py-4 [&_summary]:cursor-pointer"
