@@ -1,4 +1,5 @@
 import { getUpcomingEvents } from '@/lib/events';
+import { isChristmasHoursNoticeVisible } from '@/lib/special-hours';
 import { getFaqJsonLd } from '@/lib/structured-data';
 import HomePageClient from './HomePageClient';
 import AboutFaqSection from '@/components/AboutFaqSection';
@@ -38,7 +39,11 @@ export default async function HomePage() {
         // FAQ rich-result data; mirrors the visible FAQ (no user input).
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqJsonLd()) }}
       />
-      <HomePageClient events={events} todayIndex={getPacificSpecialIndex()} />
+      <HomePageClient
+        events={events}
+        todayIndex={getPacificSpecialIndex()}
+        showChristmasHours={isChristmasHoursNoticeVisible()}
+      />
       <AboutFaqSection />
     </>
   );

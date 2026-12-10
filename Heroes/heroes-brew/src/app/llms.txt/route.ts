@@ -1,6 +1,7 @@
 import { getRestaurantInfo, getMenus } from '@/lib/menu';
 import { applyMenuPresentation } from '@/lib/menu-photos';
-import { FAQ } from '@/lib/faq';
+import { getPublicFaq } from '@/lib/faq';
+import { christmasLlmsBlock } from '@/lib/special-hours';
 import { SITE_URL } from '@/lib/structured-data';
 import { getAllWatchParties } from '@/lib/watch-parties';
 import { WEEK13_DISCLAIMER, WEEK13_POSTERS } from '@/lib/week13-posters';
@@ -29,6 +30,7 @@ export async function GET() {
   const r = getRestaurantInfo();
   const address = `${r.address1}, ${r.address2}, ${r.city}, ${r.stateCode} ${r.zipCode}`;
   const hours = r.hours.map((d) => `- ${d.dayOfWeek}: ${d.open} – ${d.close}`).join('\n');
+  const holidayHours = christmasLlmsBlock();
 
   const menuSections = applyMenuPresentation(getMenus())
     .flatMap((m) => m.groups)
@@ -39,7 +41,7 @@ export async function GET() {
     })
     .join('\n');
 
-  const faq = FAQ.map((f) => `### ${f.question}\n${f.answer}`).join('\n\n');
+  const faq = getPublicFaq().map((f) => `### ${f.question}\n${f.answer}`).join('\n\n');
 
   const watchParties = getAllWatchParties()
     .map((w) => `- **${w.matchup}** (${w.league}) — ${when(w.startDate)}. Live on 16 TVs, no cover. ${SITE_URL}/watch-party/${w.slug}`)
@@ -78,7 +80,7 @@ export async function GET() {
 
 ## Hours
 ${hours}
-
+${holidayHours}
 Kitchen may close earlier on slow nights — call ahead for last food order. Bar open during posted hours.
 
 ## Menu highlights

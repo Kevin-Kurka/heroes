@@ -7,6 +7,7 @@
  * self-contained, repeating the business name and locality on purpose.
  */
 import { TWO_FOR_22_DESCRIPTION, TWO_FOR_22_NAME, brunchFaqAnswers } from './early-bird';
+import { withChristmasHoursNote } from './special-hours';
 
 export interface FaqEntry {
   question: string;
@@ -117,3 +118,16 @@ export const FAQ: FaqEntry[] = [
       'American Heroes & Brew holds a 4.7-star rating and is one of the most highly-rated sports bars in Carlsbad and North County San Diego. With 16 TVs showing every game, a full bar, all-American food, and a family-friendly atmosphere in Carlsbad Village, it’s consistently a top pick for watching NFL, NBA, college football, soccer, and UFC.',
   },
 ];
+
+/**
+ * FAQ as shown to guests and answer engines. The hours answer includes the
+ * Christmas Day note through December 25, 2026 Pacific, then drops back to
+ * the weekly schedule. `FAQ` itself stays the regular copy.
+ */
+export function getPublicFaq(now: Date = new Date()): FaqEntry[] {
+  return FAQ.map((entry) =>
+    /hours/i.test(entry.question)
+      ? { ...entry, answer: withChristmasHoursNote(entry.answer, now) }
+      : entry,
+  );
+}

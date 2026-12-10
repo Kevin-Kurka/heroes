@@ -1,5 +1,6 @@
 import { getRestaurantInfo } from './menu';
-import { FAQ } from './faq';
+import { getPublicFaq } from './faq';
+import { christmasOpeningHoursSpecification } from './special-hours';
 import { SHOW_PRICES, publicMenuCopy, stripPriceTokens } from './config';
 import type { Menu, MenuGroup } from '@/types';
 import type { WatchParty } from './watch-parties';
@@ -65,12 +66,15 @@ export function getRestaurantJsonLd() {
     hasMenu: `${SITE_URL}/menu`,
     hasMap: GOOGLE_MAPS_URL,
     sameAs: [INSTAGRAM_URL, GOOGLE_MAPS_URL, YELP_URL, TRIPADVISOR_URL, APPLE_MAPS_URL],
-    openingHoursSpecification: r.hours.map((day) => ({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: day.dayOfWeek,
-      opens: to24Hour(day.open),
-      closes: to24Hour(day.close),
-    })),
+    openingHoursSpecification: [
+      ...r.hours.map((day) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: day.dayOfWeek,
+        opens: to24Hour(day.open),
+        closes: to24Hour(day.close),
+      })),
+      christmasOpeningHoursSpecification(),
+    ],
   };
 }
 
@@ -78,12 +82,12 @@ export function getRestaurantJsonLd() {
  * FAQPage JSON-LD for the homepage, mirroring the visible FAQ (faq.ts). Drives
  * Google's FAQ rich results and gives answer engines clean Q&A pairs to quote.
  */
-export function getFaqJsonLd() {
+export function getFaqJsonLd(now: Date = new Date()) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     '@id': `${SITE_URL}/#faq`,
-    mainEntity: FAQ.map((f) => ({
+    mainEntity: getPublicFaq(now).map((f) => ({
       '@type': 'Question',
       name: f.question,
       acceptedAnswer: { '@type': 'Answer', text: f.answer },

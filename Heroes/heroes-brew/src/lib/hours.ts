@@ -1,4 +1,5 @@
 import { DaySchedule } from '@/types';
+import { activeSpecialHours } from './special-hours';
 
 /** Parse a "10:00 AM" / "12:00 AM" style time into minutes-since-midnight. */
 function parseTimeToMinutes(time: string): number {
@@ -31,10 +32,17 @@ function pacificNow(now: Date): { weekday: string; minutes: number } {
 
 /**
  * Whether the restaurant is currently open per its posted hours (Pacific time).
+ * A dated special (Christmas Day 2026) replaces that weekday's open/close.
  * A `12:00 AM` close is treated as end-of-day (midnight). Sessions that wrap past
  * midnight are matched against the previous day's schedule as well.
  */
 export function isOpenNow(hours: DaySchedule[], now: Date = new Date()): boolean {
+  const special = activeSpecialHours(now);
+  const effective = special
+    ? hours.map((h) =>
+        h.dayOfWeek === special.dayOfWeek ? { ...h, open: special.open, close: special.close } : h,
+      )
+    : hours;
   const { weekday, minutes } = pacificNow(now);
   const order = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const todayIdx = order.indexOf(weekday);
@@ -45,7 +53,7 @@ export function isOpenNow(hours: DaySchedule[], now: Date = new Date()): boolean
     { day: weekday, offset: 0 },
     { day: prevDay, offset: 1440 }, // previous day's session bleeding past midnight
   ]) {
-    const schedule = hours.find((h) => h.dayOfWeek === day);
+    const schedule = effective.find((h) => h.dayOfWeek === day);
     if (!schedule) continue;
     const open = parseTimeToMinutes(schedule.open);
     let close = parseTimeToMinutes(schedule.close);

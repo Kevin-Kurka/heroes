@@ -18,6 +18,7 @@ import { useDoorDashAvailable } from '@/hooks/use-doordash-available';
 import { BREAKFAST_HH_DAILY_DEAL, FRIDAY_FUNDAY_DEAL, TWO_FOR_22_DAILY_DEAL } from '@/lib/early-bird';
 import { HOME_SPECIALS } from '@/lib/menu-specials';
 import { Week1HomeTeaser } from '@/components/Week1PosterGallery';
+import { ChristmasHoursBanner } from '@/components/ChristmasHours';
 
 const DAILY_SPECIALS = [
   {
@@ -77,9 +78,12 @@ interface Props {
   /** Index into DAILY_SPECIALS for today (Pacific), 0=Mon … 6=Sun. Computed
    *  server-side in page.tsx so the right special shows on first paint. */
   todayIndex: number;
+  /** Christmas Day 2026 hours banner. Server-computed in Pacific time so it
+   *  drops off after December 25 without a hydration mismatch. */
+  showChristmasHours: boolean;
 }
 
-export default function HomePageClient({ events, todayIndex }: Props) {
+export default function HomePageClient({ events, todayIndex, showChristmasHours }: Props) {
   const heroRef = useRef<HTMLElement>(null);
   const doordashAvailable = useDoorDashAvailable();
   // Hero of the Month — only rendered when one has been chosen (lib/heroes.ts).
@@ -113,6 +117,8 @@ export default function HomePageClient({ events, todayIndex }: Props) {
 
   return (
     <div>
+      {showChristmasHours && <ChristmasHoursBanner />}
+
       {/* Hero Section */}
       <section ref={heroRef} className="relative h-[70vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
         {/* Layer 1: Sandwich background — slowest parallax */}
