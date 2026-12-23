@@ -751,14 +751,14 @@ describe('home specials', () => {
 
     const home = readFileSync(resolve(__dirname, '../app/HomePageClient.tsx'), 'utf8');
     expect(home).toContain('HOME_SPECIALS');
-    expect(home).toContain('FRIDAY_FUNDAY_DEAL');
+    expect(readFileSync(resolve(__dirname, './daily-lineup.ts'), 'utf8')).toContain('FRIDAY_FUNDAY_DEAL');
     expect(home).toContain('grid-cols-1 sm:grid-cols-3');
     // Specials grid columns track the card count so two cards don't leave an empty slot.
     expect(home).toMatch(/sm:grid-cols-2 gap-3">\s*\{HOME_SPECIALS\.map/);
     expect(home).toContain('bg-card');
     expect(home).toContain('border-border');
-    expect(home).toMatch(/Weekend Brunch/);
-    expect(home).toMatch(/2 Eggs for \$22|TWO_FOR_22_DAILY_DEAL/);
+    expect(readFileSync(resolve(__dirname, './daily-lineup.ts'), 'utf8')).toMatch(/Weekend Brunch/);
+    expect(readFileSync(resolve(__dirname, './daily-lineup.ts'), 'utf8')).toMatch(/2 Eggs for \$22|TWO_FOR_22_DAILY_DEAL/);
     expect(home).not.toMatch(/Early Bird/);
     expect(home).not.toMatch(/2 Breakfast Entrées/);
     expect(home).not.toMatch(/two breakfast plates/i);

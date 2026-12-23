@@ -158,7 +158,7 @@ export const LANDING_PAGES: Record<string, LandingPageContent> = {
       {
         heading: 'Game-day specials',
         body: [
-          'There’s a deal almost every day: Taco Tuesday, Wings & Well Wednesday, and $5-off burgers on Thirsty Thursday — plus drink specials throughout the week. Check the live scoreboard for what’s on today.',
+          'There’s a deal almost every day: Wings & Well Wednesday and $5-off burgers on Thirsty Thursday — plus drink specials throughout the week. Check the live scoreboard for what’s on today.',
         ],
       },
     ],
@@ -349,11 +349,11 @@ export const LANDING_PAGES: Record<string, LandingPageContent> = {
     slug: 'happy-hour',
     metaTitle: 'Happy Hour & Daily Specials in Carlsbad Village',
     metaDescription:
-      'Daily specials and happy hour at American Heroes & Brew in Carlsbad Village — Taco Tuesday, Wings & Well Wednesday, $5-off-burger Thursday, Friday Funday, and weekend bottomless mimosas. A deal every day.',
+      'Daily specials and happy hour at American Heroes & Brew in Carlsbad Village — Wings & Well Wednesday, $5-off-burger Thursday, Friday Funday, and weekend bottomless mimosas. A deal every day.',
     h1: 'Happy Hour & Daily Specials in Carlsbad Village',
     tagline: 'A deal every day of the week — food and drink specials with the game on.',
     intro: [
-      'Looking for happy hour or daily specials in Carlsbad Village? American Heroes & Brew runs a deal nearly every day — from Taco Tuesday and Wings & Well Wednesday to $5-off burgers on Thirsty Thursday and Friday Funday food & drink specials. It’s the family-friendly sports bar in the Village with the game on 16 TVs and a full bar.',
+      'Looking for happy hour or daily specials in Carlsbad Village? American Heroes & Brew runs a deal nearly every day — from Mahalo Monday and Wings & Well Wednesday to $5-off burgers on Thirsty Thursday and Friday Funday food & drink specials. It’s the family-friendly sports bar in the Village with the game on 16 TVs and a full bar.',
       'We’re at ' + ADDRESS + ', walkable in Carlsbad Village, steps from the beach and minutes from LEGOLAND.',
     ],
     sections: [
@@ -361,7 +361,6 @@ export const LANDING_PAGES: Record<string, LandingPageContent> = {
         heading: 'The daily lineup',
         bullets: [
           'Mahalo Monday — Kalua pork sliders $4 each; Modelo, Ultra, Coors & Miller Lite $3 each',
-          'Taco Tuesday — Village tacos $4 each; all tequila cocktails $2 off; industry drafts & wells $5 each (all day)',
           'Wings & Well Wednesday — wings $6 off; well cocktails $6 each',
           'Thirsty Thursday — all burgers $5 off; house drafts (Blonde, IPA, Amber, Lager) $5 each',
           'Friday Funday (1–4 PM) — drinks & munchies $2 off',
@@ -378,12 +377,12 @@ export const LANDING_PAGES: Record<string, LandingPageContent> = {
       {
         question: 'Does American Heroes & Brew have happy hour?',
         answer:
-          'Yes. American Heroes & Brew runs daily specials and happy-hour deals in Carlsbad Village — including Friday Funday (1–4 PM) with $2 off drinks and munchies, plus daily food and drink specials Monday through Thursday.',
+          'Yes. American Heroes & Brew runs daily specials and happy-hour deals in Carlsbad Village — including Friday Funday (1–4 PM) with $2 off drinks and munchies, plus food and drink specials Monday, Wednesday and Thursday.',
       },
       {
         question: 'What are the daily specials at American Heroes & Brew?',
         answer:
-          'Mahalo Monday (sliders & beer), Taco Tuesday (tacos, tequila & drafts), Wings & Well Wednesday (wings $6 off), Thirsty Thursday (burgers $5 off, $5 house drafts), and Friday Funday (1–4 PM, $2 off drinks & munchies). Specials may change — call to confirm today’s.',
+          'Mahalo Monday (sliders & beer), Wings & Well Wednesday (wings $6 off), Thirsty Thursday (burgers $5 off, $5 house drafts), and Friday Funday (1–4 PM, $2 off drinks & munchies). Specials may change — call to confirm today’s.',
       },
       {
         question: 'Where is the best happy hour in Carlsbad Village?',

@@ -15,75 +15,23 @@ import DoorDashIcon from '@/components/DoorDashIcon';
 import { trackEvent } from '@/lib/analytics';
 import { DIRECTIONS_URL, DOORDASH_URL } from '@/lib/visit';
 import { useDoorDashAvailable } from '@/hooks/use-doordash-available';
-import { BREAKFAST_HH_DAILY_DEAL, FRIDAY_FUNDAY_DEAL, TWO_FOR_22_DAILY_DEAL } from '@/lib/early-bird';
+import { DAILY_SPECIALS, specialForDay } from '@/lib/daily-lineup';
 import { HOME_SPECIALS } from '@/lib/menu-specials';
 import { Week1HomeTeaser } from '@/components/Week1PosterGallery';
 import { ChristmasHoursBanner } from '@/components/ChristmasHours';
 
-const DAILY_SPECIALS = [
-  {
-    day: 'Monday',
-    name: 'Mahalo Monday',
-    deals: [
-      { item: 'Kalua Pork Sliders', price: '$4 ea' },
-      { item: 'Modelo · Ultra · Coors · Miller Lite', price: '$3 ea' },
-    ],
-  },
-  {
-    day: 'Tuesday',
-    name: 'Taco Tuesday',
-    deals: [
-      { item: 'Village Tacos', price: '$4 ea' },
-      { item: 'All Tequila Cocktails', price: '$2 off' },
-      { item: 'Industry Drafts or Wells', detail: 'All day', price: '$5 ea' },
-    ],
-  },
-  {
-    day: 'Wednesday',
-    name: 'Wings & Well Wednesday',
-    deals: [
-      { item: 'Wings', price: '$6 off' },
-      { item: 'Well Cocktails', price: '$6 ea' },
-    ],
-  },
-  {
-    day: 'Thursday',
-    name: 'Thirsty Thursday',
-    deals: [
-      { item: 'All Burgers', price: '$5 off' },
-      { item: 'House Drafts', detail: 'Blonde · IPA · Amber · Lager', price: '$5 ea' },
-    ],
-  },
-  {
-    day: 'Friday',
-    name: 'Friday Funday',
-    deals: [FRIDAY_FUNDAY_DEAL],
-  },
-  {
-    day: 'Saturday',
-    name: 'Weekend Brunch',
-    time: 'Opens 9 AM',
-    deals: [TWO_FOR_22_DAILY_DEAL, BREAKFAST_HH_DAILY_DEAL],
-  },
-  {
-    day: 'Sunday',
-    name: 'Weekend Brunch',
-    time: 'Opens 9 AM',
-    deals: [TWO_FOR_22_DAILY_DEAL, BREAKFAST_HH_DAILY_DEAL],
-  },
-] as const;
-
 interface Props {
   events: UnifiedEvent[];
-  /** Index into DAILY_SPECIALS for today (Pacific), 0=Mon … 6=Sun. Computed
-   *  server-side in page.tsx so the right special shows on first paint. */
-  todayIndex: number;
+  /** Today's Pacific weekday name. Computed server-side in page.tsx so the
+   *  right special shows on first paint. */
+  today: string;
   /** Christmas Day 2026 hours banner. Server-computed in Pacific time so it
    *  drops off after December 25 without a hydration mismatch. */
   showChristmasHours: boolean;
 }
 
-export default function HomePageClient({ events, todayIndex, showChristmasHours }: Props) {
+export default function HomePageClient({ events, today, showChristmasHours }: Props) {
+  const todaySpecial = specialForDay(today);
   const heroRef = useRef<HTMLElement>(null);
   const doordashAvailable = useDoorDashAvailable();
   // Hero of the Month — only rendered when one has been chosen (lib/heroes.ts).
@@ -240,6 +188,7 @@ export default function HomePageClient({ events, todayIndex, showChristmasHours 
 
         <>
             {/* Today's featured special */}
+            {todaySpecial && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -251,18 +200,18 @@ export default function HomePageClient({ events, todayIndex, showChristmasHours 
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-accent">Today&apos;s Special</span>
                   <h3 className="text-lg font-bold text-foreground leading-tight">
-                    {DAILY_SPECIALS[todayIndex]?.name ?? DAILY_SPECIALS[0].name}
+                    {todaySpecial.name}
                   </h3>
                 </div>
-                {DAILY_SPECIALS[todayIndex] && 'time' in DAILY_SPECIALS[todayIndex] && (
+                {'time' in todaySpecial && (
                   <span className="text-xs font-bold text-accent whitespace-nowrap">
-                    {DAILY_SPECIALS[todayIndex].time}
+                    {todaySpecial.time}
                   </span>
                 )}
               </div>
               <div className="border-t border-border/50 pt-3">
                 <ul className="space-y-2">
-                  {(DAILY_SPECIALS[todayIndex] ?? DAILY_SPECIALS[0]).deals.map((deal) => (
+                  {todaySpecial.deals.map((deal) => (
                     <li key={deal.item} className="flex items-center justify-between text-sm gap-3">
                       <span className="text-foreground/90">{deal.item}{'detail' in deal && deal.detail ? <span className="text-xs text-accent/90 ml-1">{deal.detail}</span> : null}</span>
                       {'price' in deal && deal.price ? <span className="font-semibold text-accent whitespace-nowrap">{deal.price}</span> : null}
@@ -271,10 +220,11 @@ export default function HomePageClient({ events, todayIndex, showChristmasHours 
                 </ul>
               </div>
             </motion.div>
+            )}
 
             {/* Other days — responsive grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {DAILY_SPECIALS.filter((_, i) => i !== todayIndex).map((special, i) => (
+              {DAILY_SPECIALS.filter((special) => special.day !== today).map((special, i) => (
                 <motion.div
                   key={special.day}
                   initial={{ opacity: 0, y: 10 }}

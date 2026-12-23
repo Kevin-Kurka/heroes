@@ -50,37 +50,33 @@ var VIDEO_RE = /\.(mp4|mov|m4v)$/i;
 
 var HEADERS = ['Post Date', 'Post Time', 'Channel', 'Media', 'Headline', 'Caption', 'Story Caption', 'Tags', 'Approval', 'Posted', 'Notes', 'Event Start', 'Event End'];
 
-// Recurring daily specials (Mon–Fri). Paths under /promos/daily-lineup/:
+// Recurring daily specials (Mon, Wed–Fri). Paths under /promos/daily-lineup/:
 // Google Event → *-gbp.jpg; IG Feed → *-feed.jpg; IG Story → *-story.jpg.
 // JPG bytes are Kevin-approved v5-refgen plates (white logo, likeness-ref; no lifestyle).
 // Scratcher/slot MP4s and Lucky Stars are out of scope. Never /api/og/special.
 var SPECIALS = {
   Mon: { key: 'mahalo',  name: 'Mahalo Monday',           day: 'Monday',    time: '11:00 AM', deal: '$4 Kalua Pork Sliders', hours: '11a–10p', startH: 11, endH: 22, cap: 'Sliders on my mind 🤙 Mahalo Monday at Heroes.' },
-  Tue: { key: 'taco',    name: 'Taco Tuesday',            day: 'Tuesday',   time: '11:00 AM', deal: '$4 Tacos + Tequila',     hours: '11a–10p', startH: 11, endH: 22, cap: 'I want some tacos! 🌮 Taco Tuesday at Heroes.' },
   Wed: { key: 'wings',   name: 'Wings & Wells Wednesday', day: 'Wednesday', time: '11:00 AM', deal: '$6 Off Wings',          hours: '11a–10p', startH: 11, endH: 22, cap: "Wing it — it's Humpday 🍗 Wings & Wells Wednesday at Heroes." },
   Thu: { key: 'burgers', name: 'Burgers & Beer Thursday', day: 'Thursday',  time: '11:00 AM', deal: '$5 Off Burgers',        hours: '11a–10p', startH: 11, endH: 22, cap: "Burger o'clock 🍔🍺 Burgers & Beer Thursday at Heroes." },
   Fri: { key: 'funday',  name: 'Friday Funday',           day: 'Friday',    time: '11:30 AM', deal: 'Happy Hour 1–4p · $2 Off', hours: '1–4p', startH: 13, endH: 16, cap: 'Cheers to Friday! 🍻 Friday Funday at Heroes.' }
 };
-var SPECIAL_DOWS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+var SPECIAL_DOWS = ['Mon', 'Wed', 'Thu', 'Fri'];
 var SPECIAL_TAGS = '#AmericanHeroesAndBrew #CarlsbadVillage #SportsBar';
 // Keep in sync with src/lib/special-posters.ts SPECIAL_LINEUP.
 var SPECIAL_GOOGLE_POSTERS = {
   mahalo: '/promos/daily-lineup/mahalo-monday-gbp.jpg',
-  taco: '/promos/daily-lineup/taco-tuesday-gbp.jpg',
   wings: '/promos/daily-lineup/wings-wednesday-gbp.jpg',
   burgers: '/promos/daily-lineup/burgers-beer-thursday-gbp.jpg',
   funday: '/promos/daily-lineup/friday-funday-gbp.jpg'
 };
 var SPECIAL_FEED_POSTERS = {
   mahalo: '/promos/daily-lineup/mahalo-monday-feed.jpg',
-  taco: '/promos/daily-lineup/taco-tuesday-feed.jpg',
   wings: '/promos/daily-lineup/wings-wednesday-feed.jpg',
   burgers: '/promos/daily-lineup/burgers-beer-thursday-feed.jpg',
   funday: '/promos/daily-lineup/friday-funday-feed.jpg'
 };
 var SPECIAL_STORY_POSTERS = {
   mahalo: '/promos/daily-lineup/mahalo-monday-story.jpg',
-  taco: '/promos/daily-lineup/taco-tuesday-story.jpg',
   wings: '/promos/daily-lineup/wings-wednesday-story.jpg',
   burgers: '/promos/daily-lineup/burgers-beer-thursday-story.jpg',
   funday: '/promos/daily-lineup/friday-funday-story.jpg'

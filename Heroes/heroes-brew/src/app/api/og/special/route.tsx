@@ -11,9 +11,9 @@ const ADDRESS = '300 Carlsbad Village Dr #120, Carlsbad';
 
 /**
  * Branded daily-special poster — the image baked into each special's Google Business
- * Profile Event (Mahalo Monday, Taco Tuesday, …). Fully query-driven so the special
+ * Profile Event (Mahalo Monday, …). Fully query-driven so the special
  * copy lives in one place (the sheet publisher's SPECIALS map):
- *   ?title=Taco%20Tuesday&deal=%244%20Tacos%20%2B%20Tequila&day=Tuesday&hours=11a%E2%80%9310p
+ *   ?title=Mahalo%20Monday&deal=%244%20Sliders&day=Monday&hours=11a%E2%80%9310p
  * Generated on demand and cached for a day.
  */
 export function GET(req: Request) {

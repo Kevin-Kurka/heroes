@@ -323,7 +323,8 @@ describe('2 Eggs for $22 on guest-facing surfaces', () => {
   });
 
   it('features 2 Eggs for $22 on Sat–Sun Daily Lineup and Friday Funday alone on Friday', () => {
-    const home = readFileSync(resolve(__dirname, '../app/HomePageClient.tsx'), 'utf8');
+    const home = ['../app/HomePageClient.tsx', './daily-lineup.ts']
+      .map((f) => readFileSync(resolve(__dirname, f), 'utf8')).join('\n');
     const page = readFileSync(resolve(__dirname, '../app/page.tsx'), 'utf8');
     expect(home).toContain('FRIDAY_FUNDAY_DEAL');
     expect(home).toContain('TWO_FOR_22_DAILY_DEAL');
@@ -338,8 +339,7 @@ describe('2 Eggs for $22 on guest-facing surfaces', () => {
     expect(home).toMatch(/day:\s*'Saturday'[\s\S]*TWO_FOR_22_DAILY_DEAL/);
     expect(home).toMatch(/day:\s*'Sunday'[\s\S]*TWO_FOR_22_DAILY_DEAL/);
     expect(home).toMatch(/time:\s*'Opens 9 AM'/);
-    expect(page).toMatch(/Saturday:\s*5/);
-    expect(page).toMatch(/Sunday:\s*6/);
+    expect(page).toContain("weekday: 'long'");
   });
 
   it('lists 2 Eggs for $22 in llms.txt and breakfast asset metadata', () => {

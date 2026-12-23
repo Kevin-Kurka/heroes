@@ -27,14 +27,13 @@ const GS = resolve(ROOT, 'scripts/sheet-auto-publisher.gs');
 
 const EXPECTED_GBP: Record<string, string> = {
   mahalo: '/promos/daily-lineup/mahalo-monday-gbp.jpg',
-  taco: '/promos/daily-lineup/taco-tuesday-gbp.jpg',
   wings: '/promos/daily-lineup/wings-wednesday-gbp.jpg',
   burgers: '/promos/daily-lineup/burgers-beer-thursday-gbp.jpg',
   funday: '/promos/daily-lineup/friday-funday-gbp.jpg',
 };
 
 describe('SPECIAL_LINEUP', () => {
-  it('maps every Mon–Fri key to gbp/feed/story /promos/daily-lineup/ stills', () => {
+  it('maps every special key to gbp/feed/story /promos/daily-lineup/ stills', () => {
     expect(Object.keys(SPECIAL_LINEUP).sort()).toEqual(Object.keys(EXPECTED_GBP).sort());
     for (const [key, gbp] of Object.entries(EXPECTED_GBP)) {
       expect(specialGooglePoster(key)).toBe(gbp);
@@ -48,7 +47,7 @@ describe('SPECIAL_LINEUP', () => {
     }
   });
 
-  it('commits all 15 lineup JPEGs (5 days × gbp/feed/story)', () => {
+  it('commits all 12 lineup JPEGs (4 days × gbp/feed/story)', () => {
     for (const row of Object.values(SPECIAL_LINEUP)) {
       for (const src of [row.gbp, row.feed, row.story]) {
         expect(existsSync(resolve(PUBLIC, src.replace(/^\//, ''))), src).toBe(true);
