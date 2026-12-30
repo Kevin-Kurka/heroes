@@ -8,7 +8,7 @@ import {
   getBreadcrumbJsonLd,
 } from '@/lib/structured-data';
 import LandingPageView from '@/components/LandingPageView';
-import Week1PosterGallery from '@/components/Week1PosterGallery';
+import NflWeekGallery from '@/components/NflWeekGallery';
 
 const PAGE = LANDING_PAGES.watch;
 const PAGE_URL = `${SITE_URL}/${PAGE.slug}`;
@@ -50,7 +50,7 @@ export default function WatchPage() {
       <LandingPageView
         page={PAGE}
         restaurant={restaurant}
-        afterIntro={<Week1PosterGallery />}
+        afterIntro={<NflWeekGallery />}
       />
     </>
   );

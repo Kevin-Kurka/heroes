@@ -17,7 +17,7 @@ import { DIRECTIONS_URL, DOORDASH_URL } from '@/lib/visit';
 import { useDoorDashAvailable } from '@/hooks/use-doordash-available';
 import { DAILY_SPECIALS, specialForDay } from '@/lib/daily-lineup';
 import { HOME_SPECIALS } from '@/lib/menu-specials';
-import { Week1HomeTeaser } from '@/components/Week1PosterGallery';
+import { NflHomeTeaser } from '@/components/NflWeekGallery';
 import { ChristmasHoursBanner } from '@/components/ChristmasHours';
 
 interface Props {
@@ -333,7 +333,7 @@ export default function HomePageClient({ events, today, showChristmasHours }: Pr
           </Link>
         </div>
 
-        <Week1HomeTeaser />
+        <NflHomeTeaser />
 
         {events.length === 0 ? (
           <p className="text-muted text-center py-8">No upcoming events this week.</p>

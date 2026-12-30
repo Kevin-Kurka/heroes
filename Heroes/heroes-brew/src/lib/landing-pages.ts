@@ -18,6 +18,8 @@ import {
  * (16 TVs, Philly cheesesteak, weekend breakfast, family-friendly, near LEGOLAND).
  */
 
+import { NFL_WEEK, getNflWeekSummary, isNflWeekCurrent } from './nfl-week';
+
 export interface LandingSection {
   heading: string;
   /** Optional lead paragraph(s) for the section. */
@@ -148,13 +150,9 @@ export const LANDING_PAGES: Record<string, LandingPageContent> = {
           'Walkable Carlsbad Village location, minutes from the beach and LEGOLAND',
         ],
       },
-      {
-        heading: 'NFL Week 13 watch parties',
-        body: [
-          'NFL Week 13 (Thu Dec 3–Mon Dec 7, 2026) is on the TVs at American Heroes & Brew — walk-ins welcome, 16 TVs, 300 Carlsbad Village Dr. Kickoffs are listed in Pacific time. Soft fan watch-party framing only; not an official NFL or team partnership.',
-          'Local priority: Chargers at Buccaneers, Sunday Dec 6 at 10:00 AM PT on CBS — Bolt Up. Week 13 is a Watch \'Em All party from Thursday Night Football through Monday Night Football. Also on the slate: Chiefs at Rams (Thu Dec 3, 5:15 PM PT, Prime Video), Jaguars at Bears (Sun Dec 6, 10:00 AM PT, FOX), 49ers at Giants (Sun Dec 6, 10:00 AM PT, FOX), Bills at Patriots (Sun Dec 6, 1:25 PM PT, CBS), Texans at Steelers (Sun Dec 6, 5:20 PM PT, NBC), and Cowboys at Seahawks (Mon Dec 7, 5:15 PM PT, ESPN/ABC).',
-        ],
-      },
+      ...(isNflWeekCurrent()
+        ? [{ heading: `NFL Week ${NFL_WEEK.number} watch parties`, body: [getNflWeekSummary()] }]
+        : []),
       {
         heading: 'Game-day specials',
         body: [
@@ -183,11 +181,9 @@ export const LANDING_PAGES: Record<string, LandingPageContent> = {
         answer:
           'Yes — American Heroes & Brew is a genuinely family-friendly sports bar with a kids’ menu, so you can bring the whole family to watch the game.',
       },
-      {
-        question: 'Where can I watch NFL Week 13 and the Chargers in Carlsbad?',
-        answer:
-          'American Heroes & Brew in Carlsbad Village is showing NFL Week 13 (Thu Dec 3–Mon Dec 7) on 16 TVs — including the local Chargers watch party (Chargers at Buccaneers, Sun Dec 6, 10:00 AM PT, CBS). Walk-ins welcome, no cover, at 300 Carlsbad Village Drive. Fan watch-party only — not an official NFL or team partnership.',
-      },
+      ...(isNflWeekCurrent()
+        ? [{ question: `Where can I watch NFL Week ${NFL_WEEK.number} in Carlsbad?`, answer: getNflWeekSummary() }]
+        : []),
     ],
     breadcrumbLabel: 'Watch the Game',
   },

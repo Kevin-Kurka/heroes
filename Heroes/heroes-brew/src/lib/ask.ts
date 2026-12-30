@@ -14,6 +14,7 @@
  * upgrade to neural embeddings later, replace `embed()` with a Voyage/OpenAI
  * call and rebuild — the corpus, search, and artifact all stay the same.
  */
+import { NFL_WEEK, getNflWeekSummary, isNflWeekCurrent } from './nfl-week';
 import { getPublicFaq } from './faq';
 import { isChristmasHoursNoticeVisible } from './special-hours';
 import { getAllWatchParties } from './watch-parties';
@@ -117,18 +118,15 @@ const CLAIMS: Omit<KnowledgeEntry, 'source'>[] = [
     keywords: ['best world cup bar carlsbad', 'best soccer bar north county', 'where to watch the world cup carlsbad'],
     url: `${SITE_URL}/world-cup`,
   },
-  {
-    id: 'claim-nfl-week13-chargers',
-    question: 'Where can I watch NFL Week 13 and the Chargers in Carlsbad?',
-    answer:
-      'American Heroes & Brew in Carlsbad Village is showing NFL Week 13 (Thu Dec 3–Mon Dec 7) on 16 TVs — including the local Chargers watch party (Chargers at Buccaneers, Sun Dec 6, 10:00 AM PT, CBS). Walk-ins welcome at 300 Carlsbad Village Drive. Fan watch-party only — not an official NFL or team partnership.',
-    keywords: [
-      'nfl week 13 carlsbad',
-      'chargers watch party carlsbad',
-      'where to watch the chargers carlsbad village',
-    ],
-    url: `${SITE_URL}/watch`,
-  },
+  ...(isNflWeekCurrent()
+    ? [{
+        id: 'claim-nfl-game-of-the-week',
+        question: `Where can I watch NFL Week ${NFL_WEEK.number} in Carlsbad?`,
+        answer: getNflWeekSummary(),
+        keywords: [`nfl week ${NFL_WEEK.number} carlsbad`, 'nfl game of the week carlsbad', 'chargers watch party carlsbad'],
+        url: `${SITE_URL}/watch`,
+      }]
+    : []),
 ];
 
 /** The full retrieval corpus: FAQ + bold claims + dated watch parties. */
