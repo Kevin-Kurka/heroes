@@ -1,5 +1,5 @@
 import { getUpcomingEvents } from '@/lib/events';
-import { isChristmasHoursNoticeVisible } from '@/lib/special-hours';
+import { upcomingSpecialDay } from '@/lib/special-hours';
 import { getFaqJsonLd } from '@/lib/structured-data';
 import HomePageClient from './HomePageClient';
 import AboutFaqSection from '@/components/AboutFaqSection';
@@ -27,7 +27,7 @@ export default async function HomePage() {
       <HomePageClient
         events={events}
         today={getPacificWeekday()}
-        showChristmasHours={isChristmasHoursNoticeVisible()}
+        specialDay={upcomingSpecialDay()}
       />
       <AboutFaqSection />
     </>

@@ -32,7 +32,7 @@ function pacificNow(now: Date): { weekday: string; minutes: number } {
 
 /**
  * Whether the restaurant is currently open per its posted hours (Pacific time).
- * A dated special (Christmas Day 2026) replaces that weekday's open/close.
+ * A dated special (see special-hours.ts) replaces that weekday's open/close.
  * A `12:00 AM` close is treated as end-of-day (midnight). Sessions that wrap past
  * midnight are matched against the previous day's schedule as well.
  */

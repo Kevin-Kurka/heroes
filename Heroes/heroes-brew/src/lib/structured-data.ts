@@ -1,6 +1,6 @@
 import { getRestaurantInfo } from './menu';
 import { getPublicFaq } from './faq';
-import { christmasOpeningHoursSpecification } from './special-hours';
+import { specialOpeningHoursSpecifications } from './special-hours';
 import { SHOW_PRICES, publicMenuCopy, stripPriceTokens } from './config';
 import type { Menu, MenuGroup } from '@/types';
 import type { WatchParty } from './watch-parties';
@@ -73,7 +73,7 @@ export function getRestaurantJsonLd() {
         opens: to24Hour(day.open),
         closes: to24Hour(day.close),
       })),
-      christmasOpeningHoursSpecification(),
+      ...specialOpeningHoursSpecifications(),
     ],
   };
 }
