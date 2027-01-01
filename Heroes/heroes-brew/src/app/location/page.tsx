@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { hoursForToday } from '@/lib/hours';
 import { getRestaurantInfo } from '@/lib/menu';
-import { isChristmasHoursNoticeVisible } from '@/lib/special-hours';
+import { upcomingSpecialDay } from '@/lib/special-hours';
 import LocationPageClient from './LocationPageClient';
 
 export const metadata: Metadata = {
@@ -22,9 +23,9 @@ export default function LocationPage() {
   });
   return (
     <LocationPageClient
-      restaurant={restaurant}
+      restaurant={{ ...restaurant, hours: hoursForToday(restaurant.hours) }}
       today={today}
-      showChristmasHours={isChristmasHoursNoticeVisible()}
+      specialDay={upcomingSpecialDay()}
     />
   );
 }

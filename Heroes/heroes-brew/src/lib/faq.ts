@@ -7,7 +7,7 @@
  * self-contained, repeating the business name and locality on purpose.
  */
 import { TWO_FOR_22_DESCRIPTION, TWO_FOR_22_NAME, brunchFaqAnswers } from './early-bird';
-import { withChristmasHoursNote } from './special-hours';
+import { withSpecialDayNote } from './special-hours';
 
 export interface FaqEntry {
   question: string;
@@ -121,13 +121,13 @@ export const FAQ: FaqEntry[] = [
 
 /**
  * FAQ as shown to guests and answer engines. The hours answer includes the
- * Christmas Day note through December 25, 2026 Pacific, then drops back to
+ * next holiday's note through the end of that day Pacific, then drops back to
  * the weekly schedule. `FAQ` itself stays the regular copy.
  */
 export function getPublicFaq(now: Date = new Date()): FaqEntry[] {
   return FAQ.map((entry) =>
     /hours/i.test(entry.question)
-      ? { ...entry, answer: withChristmasHoursNote(entry.answer, now) }
+      ? { ...entry, answer: withSpecialDayNote(entry.answer, now) }
       : entry,
   );
 }

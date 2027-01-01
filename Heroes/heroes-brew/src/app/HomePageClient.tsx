@@ -18,19 +18,20 @@ import { useDoorDashAvailable } from '@/hooks/use-doordash-available';
 import { DAILY_SPECIALS, specialForDay } from '@/lib/daily-lineup';
 import { HOME_SPECIALS } from '@/lib/menu-specials';
 import { NflHomeTeaser } from '@/components/NflWeekGallery';
-import { ChristmasHoursBanner } from '@/components/ChristmasHours';
+import { HolidayHoursBanner } from '@/components/HolidayHours';
+import type { SpecialDay } from '@/lib/special-hours';
 
 interface Props {
   events: UnifiedEvent[];
   /** Today's Pacific weekday name. Computed server-side in page.tsx so the
    *  right special shows on first paint. */
   today: string;
-  /** Christmas Day 2026 hours banner. Server-computed in Pacific time so it
+  /** Next holiday's hours banner. Server-computed in Pacific time so it
    *  drops off after December 25 without a hydration mismatch. */
-  showChristmasHours: boolean;
+  specialDay: SpecialDay | null;
 }
 
-export default function HomePageClient({ events, today, showChristmasHours }: Props) {
+export default function HomePageClient({ events, today, specialDay }: Props) {
   const todaySpecial = specialForDay(today);
   const heroRef = useRef<HTMLElement>(null);
   const doordashAvailable = useDoorDashAvailable();
@@ -65,7 +66,7 @@ export default function HomePageClient({ events, today, showChristmasHours }: Pr
 
   return (
     <div>
-      {showChristmasHours && <ChristmasHoursBanner />}
+      {specialDay && <HolidayHoursBanner day={specialDay} />}
 
       {/* Hero Section */}
       <section ref={heroRef} className="relative h-[70vh] md:h-[80vh] flex items-center justify-center overflow-hidden">

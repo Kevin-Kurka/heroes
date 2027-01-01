@@ -16,7 +16,7 @@
  */
 import { NFL_WEEK, getNflWeekSummary, isNflWeekCurrent } from './nfl-week';
 import { getPublicFaq } from './faq';
-import { isChristmasHoursNoticeVisible } from './special-hours';
+import { upcomingSpecialDay } from './special-hours';
 import { getAllWatchParties } from './watch-parties';
 import { SITE_URL } from './structured-data';
 
@@ -166,11 +166,11 @@ export function buildIndex(): IndexedEntry[] {
 }
 
 // Precompute once per server instance (cheap: ~25 entries × 768 dims).
-// Rebuilt when the Christmas hours notice window opens or closes so a warm
-// process does not keep answering with December 25 hours after that day.
+// Rebuilt when the announced holiday changes so a warm
+// process does not keep answering with a past holiday's hours.
 let INDEX: { key: string; entries: IndexedEntry[] } | null = null;
 export function getIndex(): IndexedEntry[] {
-  const key = isChristmasHoursNoticeVisible() ? 'christmas-hours' : 'regular-hours';
+  const key = upcomingSpecialDay()?.date ?? 'regular-hours';
   if (!INDEX || INDEX.key !== key) INDEX = { key, entries: buildIndex() };
   return INDEX.entries;
 }
