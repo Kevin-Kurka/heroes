@@ -31,7 +31,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getPublicFaq } from './faq';
-import { isOpenNow } from './hours';
+import { hoursForToday, isOpenNow } from './hours';
 import { getRestaurantInfo } from './menu';
 import {
   CHRISTMAS_DAY,
@@ -155,6 +155,13 @@ describe("New Year's Day 2027 breakfast and college football", () => {
     // The following Friday is back to 11am–midnight.
     expect(isOpenNow(hours, pacific(2027, 1, 8, 10, 0))).toBe(false);
     expect(isOpenNow(hours, pacific(2027, 1, 8, 23, 0))).toBe(true);
+  });
+
+  it("lists the holiday hours in that day's own row, and the regular Friday otherwise", () => {
+    const friday = (now: Date) => hoursForToday(weekly(), now).find((h) => h.dayOfWeek === 'Friday');
+    expect(friday(pacific(2027, 1, 1, 6))).toEqual({ dayOfWeek: 'Friday', open: '9:00 AM', close: '11:00 PM' });
+    expect(friday(pacific(2026, 12, 31, 12))).toEqual({ dayOfWeek: 'Friday', open: '11:00 AM', close: '12:00 AM' });
+    expect(friday(pacific(2027, 1, 2, 0, 0))).toEqual({ dayOfWeek: 'Friday', open: '11:00 AM', close: '12:00 AM' });
   });
 
   it('dates the schema.org hours to January 1, 2027', () => {

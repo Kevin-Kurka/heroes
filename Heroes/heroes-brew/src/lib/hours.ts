@@ -30,6 +30,15 @@ function pacificNow(now: Date): { weekday: string; minutes: number } {
   return { weekday, minutes: hour * 60 + minute };
 }
 
+/** The weekly list with today's row swapped for its dated special hours, if it has any. */
+export function hoursForToday(hours: DaySchedule[], now: Date = new Date()): DaySchedule[] {
+  const special = activeSpecialHours(now);
+  if (!special) return hours;
+  return hours.map((h) =>
+    h.dayOfWeek === special.dayOfWeek ? { ...h, open: special.open, close: special.close } : h,
+  );
+}
+
 /**
  * Whether the restaurant is currently open per its posted hours (Pacific time).
  * A dated special (see special-hours.ts) replaces that weekday's open/close.
@@ -37,12 +46,7 @@ function pacificNow(now: Date): { weekday: string; minutes: number } {
  * midnight are matched against the previous day's schedule as well.
  */
 export function isOpenNow(hours: DaySchedule[], now: Date = new Date()): boolean {
-  const special = activeSpecialHours(now);
-  const effective = special
-    ? hours.map((h) =>
-        h.dayOfWeek === special.dayOfWeek ? { ...h, open: special.open, close: special.close } : h,
-      )
-    : hours;
+  const effective = hoursForToday(hours, now);
   const { weekday, minutes } = pacificNow(now);
   const order = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const todayIdx = order.indexOf(weekday);
